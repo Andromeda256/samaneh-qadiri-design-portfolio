@@ -2,9 +2,9 @@
 
 Samaneh Qadiri — Creative Designer · AI-Driven Design Workflows
 
-🌐 **Live:** [samaneh-qadiri-portfolio](https://andromeda256.github.io/samaneh-qadiri-portfolio/)
+🌐 **Live:** [samaneh-qadiri-design-portfolio](https://andromeda256.github.io/samaneh-qadiri-design-portfolio/)
 
-📄 **CV:** [cv-samaneh-qadiri.pdf](https://andromeda256.github.io/samaneh-qadiri-portfolio/assets/cv-samaneh-qadiri.pdf)
+📄 **CV:** [cv-samaneh-qadiri.pdf](https://andromeda256.github.io/samaneh-qadiri-design-portfolio/assets/cv-samaneh-qadiri.pdf)
 
 ## Pages
 - `index.html` — Portfolio home with interactive algorithmic name art
