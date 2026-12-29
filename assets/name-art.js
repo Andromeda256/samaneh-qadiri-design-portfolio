@@ -2,23 +2,15 @@
    Dots light up at full brightness inside a small radius around the cursor
    (no dim ring), stay lit, and fade out 3 seconds after the mouse leaves.
 
-   Hero: the whole name lights up once when the page opens, then fades to a
-   faint trace that opens again under the mouse. On touch screens, where there
-   is no mouse, it stays readable.
-
-   Modes:
+   Two modes:
    - hero mode (default): horizontal words fitted BESIDE an avoided element
-     (the profile photo), with a small clear gap, never behind it. When there
-     is no room beside it, the full name is drawn in place of opts.nameEl.
+     (the profile photo), with a small clear gap, never behind it.
    - vertical mode (opts.vertical): words rotated 90° and pinned in the side
      gutters of a fixed full-viewport canvas — the page scrolls, they don't. */
 (function () {
   var TEAL  = [73, 236, 210];
   var TEAL2 = [51, 202, 179];
-  var RADIUS = 160, HOLD = 3000, FADE = 1200;
-  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var noMouse = matchMedia('(hover: none)').matches;
-  var REST = still || noMouse ? 200 : 55;    // brightness of the resting name, 0 to 255
+  var RADIUS = 160, HOLD = 3000, FADE = 1200, GAP = 3.5;
 
   window.initNameArt = function (canvas, opts) {
     opts = opts || {};
@@ -28,9 +20,9 @@
     var mx = -9999, my = -9999, tgx = -9999, tgy = -9999;
     var W = 0, H = 0;
     var dpr = Math.max(1, window.devicePixelRatio || 1);
-    var running = false, ready = false, startedAt = 0, onScreen = true;
+    var running = false;
 
-    function collect(g, GAP) {
+    function collect(g) {
       var img = g.getImageData(0, 0, W, H).data;
       for (var y = 0; y < H; y += GAP) {
         for (var x = 0; x < W; x += GAP) {
@@ -38,7 +30,7 @@
           if (img[i] > 100) {
             dots.push({
               x: x, y: y,
-              sz: (1.3 + Math.random() * 1.3) * Math.max(0.8, GAP / 3),
+              sz: 1.4 + Math.random() * 1.4,
               freq: 0.5 + Math.random() * 1.1,
               phase: Math.random() * Math.PI * 2,
               mix: Math.random(),
@@ -47,14 +39,6 @@
           }
         }
       }
-    }
-
-    // the script is thin, so it gets a fine outline before it is turned into dots
-    function write(g, word, x, y, size) {
-      g.lineWidth = size * 0.012;
-      g.strokeStyle = '#fff';
-      g.strokeText(word, x, y);
-      g.fillText(word, x, y);
     }
 
     function makeLayer() {
@@ -66,7 +50,7 @@
     }
 
     function sampleHorizontal(word, alignRight, zone, margin, wordY) {
-      if (zone < 165) return;                 // too tight to read
+      if (zone < 110) return;
       var g = makeLayer();
       g.font = '100px SoulMotion';
       var w100 = g.measureText(word).width;
@@ -76,20 +60,8 @@
       g.font = size + 'px SoulMotion';
       var tw = g.measureText(word).width;
       var x = alignRight ? (W - tw - margin) : margin;
-      write(g, word, x, wordY + size * 0.32, size);
-      collect(g, 3);
-    }
-
-    function sampleInPlace(box) {
-      var g = makeLayer(), word = 'Samaneh Qadiri';
-      g.font = '100px SoulMotion';
-      var m = g.measureText(word);
-      var tall = m.actualBoundingBoxAscent + m.actualBoundingBoxDescent;
-      var size = 100 * Math.min(box.width * 0.96 / m.width, box.height / tall);
-      g.font = size + 'px SoulMotion';
-      write(g, word, box.x + (box.width - m.width * size / 100) / 2,
-        box.y + (box.height - tall * size / 100) / 2 + m.actualBoundingBoxAscent * size / 100, size);
-      collect(g, 2.2);
+      g.fillText(word, x, wordY + size * 0.32);
+      collect(g);
     }
 
     function sampleVertical(word, rightSide, gutter) {
@@ -111,9 +83,9 @@
         g.translate(gutter / 2 + size * 0.32, H / 2 + tw / 2);
         g.rotate(-Math.PI / 2);
       }
-      write(g, word, 0, 0, size);
+      g.fillText(word, 0, 0);
       g.restore();
-      collect(g, 3);
+      collect(g);
     }
 
     function build() {
@@ -144,7 +116,7 @@
           var cr = canvas.getBoundingClientRect();
           centerHalf = pr.width / 2 + 40;      // a little space, close to the picture
           wordY = (pr.top - cr.top) + pr.height / 2;
-          margin = Math.max(24, W * 0.09 - 20); // padding from the page edge
+          margin = Math.max(84, W * 0.09);     // generous padding from the page edge
         } else {
           centerHalf = W * 0.06;
           wordY = H * 0.52;
@@ -154,31 +126,22 @@
         sampleHorizontal('Qadiri',  true,  zone, margin, wordY);
       }
 
-      var mode = dots.length ? 'beside' : 'inplace';
-      if (!opts.vertical && !dots.length && opts.nameEl) {
-        var nr = document.querySelector(opts.nameEl).getBoundingClientRect();
-        var cr2 = canvas.getBoundingClientRect();
-        sampleInPlace({ x: nr.left - cr2.left, y: nr.top - cr2.top, width: nr.width, height: nr.height });
-      }
-
-      if (opts.onBuild && opts.onBuild(mode)) {
+      if (opts.onBuild && opts.onBuild(dots.length > 0)) {
         // page layout changed (e.g. the text title was hidden) — remeasure
         requestAnimationFrame(build);
-      } else kick();
+      }
     }
 
     function frame(nowTs) {
-      if (!onScreen) { running = false; return; }
-      if (!startedAt) startedAt = nowTs;
       mx += (tgx - mx) * 0.12;
       my += (tgy - my) * 0.12;
       ctx.clearRect(0, 0, W, H);
-      var t = still ? 0 : nowTs * 0.0008;
+      var t = nowTs * 0.0008;
       for (var k = 0; k < dots.length; k++) {
         var d = dots[k];
         var dx = mx - d.x, dy = my - d.y;
         if (dx * dx + dy * dy < RADIUS * RADIUS) {
-          d.lit = Math.min(255, d.lit + 30);
+          d.lit = Math.min(200, d.lit + 30);
           d.litAt = nowTs;
         }
         var a = 0;
@@ -193,13 +156,6 @@
             else if (age < HOLD + FADE) a = d.lit * (1 - (age - HOLD) / FADE);
             else d.lit = 0;
           }
-        }
-        if (!opts.vertical) {
-          // opening: a wave from left to right, a pause, then down to the resting trace
-          var age0 = still ? 1e6 : nowTs - startedAt - d.x * 0.8;
-          var show = age0 < 0 ? 0 : age0 < 300 ? age0 / 300 : 1;
-          var settle = Math.min(1, Math.max(0, (age0 - 2600) / FADE));
-          a = Math.max(a, show * (255 + (REST - 255) * settle));
         }
         if (a < 2) continue;
         var m = d.mix;
@@ -227,21 +183,12 @@
     document.addEventListener('mouseleave', function () {
       tgx = -9999; tgy = -9999;
     });
-    window.addEventListener('resize', function () { if (ready) build(); });
+    window.addEventListener('resize', build);
 
-    // Rest while the drawing is scrolled out of view
-    new IntersectionObserver(function (entries) {
-      onScreen = entries[0].isIntersecting;
-      kick();
-    }).observe(canvas);
-
-    // Runs whenever there is something to draw and it is in view. Called after
-    // every build too, because a page can open hidden and get its size later.
-    function kick() {
-      if (onScreen && dots.length && !running) { running = true; requestAnimationFrame(frame); }
+    function start() {
+      build();
+      if (!running) { running = true; requestAnimationFrame(frame); }
     }
-
-    function start() { ready = true; build(); }
     if (document.fonts && document.fonts.load) {
       document.fonts.load('100px SoulMotion').then(start, start);
     } else {

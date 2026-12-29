@@ -17,7 +17,7 @@
   window.addEventListener('pageshow', function () { wrapper.classList.remove('page-exit'); });
 
   // Scroll reveal
-  var reveal = document.querySelectorAll('.work h2, .project-card, .roles > h2, .roles > .section-intro, .role, .skills h2, .skill, .courses h2, .course-list, .project-nav a');
+  var reveal = document.querySelectorAll('.section-title, .project-card, .about-hero > *, .skill-card, .role, .course-list, .contact > *, .project-hero, .project-nav a');
   var seen = new IntersectionObserver(function (entries) {
     entries.forEach(function (entry) {
       if (!entry.isIntersecting) return;
@@ -30,7 +30,7 @@
   reveal.forEach(function (el) { el.classList.add('reveal'); seen.observe(el); });
 
   // The scroll hint goes away once you scroll
-  var hint = document.querySelector('.hero-scroll');
+  var hint = document.querySelector('.scroll-hint');
   if (hint) addEventListener('scroll', function () { hint.classList.toggle('hidden', scrollY > 60); }, { passive: true });
 
   // Mobile menu
