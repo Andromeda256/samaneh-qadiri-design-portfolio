@@ -4,532 +4,136 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>About | Samaneh Qadiri</title>
-<meta name="description" content="Creative Designer specializing in branding, AI-powered design solutions, and visual storytelling.">
+<meta name="description" content="Designer with a background in urban planning, also working in QA, app product ownership, AI video and data quality. Based in Yerevan, Armenia.">
+<meta name="theme-color" content="#0a161a">
+<link rel="canonical" href="https://andromeda256.github.io/samaneh-qadiri-design-portfolio/about.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="About | Samaneh Qadiri">
+<meta property="og:description" content="Designer with a background in urban planning, also working in QA, app product ownership, AI video and data quality. Based in Yerevan, Armenia.">
+<meta property="og:url" content="https://andromeda256.github.io/samaneh-qadiri-design-portfolio/about.html">
+<meta property="og:image" content="https://andromeda256.github.io/samaneh-qadiri-design-portfolio/assets/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/webp" href="assets/favicon.webp">
-<style>
-@font-face {
-  font-family: 'SoulMotion';
-  src: url('./assets/SoulMotion.otf') format('opentype');
-  font-weight: normal;
-  font-style: normal;
-}
-
-@import url('https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400&family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap');
-
-:root {
-  --bg:        #0a161a;
-  --bg2:       #0d2026;
-  --surface:   #142e35;
-  --teal:      #49ecd2;
-  --teal2:     #33cab3;
-  --text:      #e9f1f2;
-  --text-muted:#a8c4c9;
-  --border:    rgba(73,236,210,0.15);
-  --font-sans: 'Hanken Grotesk', 'Helvetica Neue', sans-serif;
-  --font-serif:'Cardo', Georgia, serif;
-}
-
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-html { scroll-behavior: smooth; }
-
-body {
-  font-family: var(--font-sans);
-  background: var(--bg);
-  color: var(--text);
-  min-height: 100vh;
-  overflow-x: hidden;
-}
-
-/* ── PAGE TRANSITION ── */
-.page-wrapper {
-  opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 0.55s cubic-bezier(.4,0,.2,1),
-              transform 0.55s cubic-bezier(.4,0,.2,1);
-}
-.page-wrapper.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-.page-exit {
-  opacity: 0 !important;
-  transform: translateY(-14px) !important;
-  transition: opacity 0.3s ease, transform 0.3s ease !important;
-}
-
-/* ── NAV ── */
-nav {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 1.2rem 3rem;
-  background: rgba(10,22,26,0.55);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border-bottom: 1px solid var(--border);
-  transition: background 0.3s;
-}
-.nav-logo {
-  font-family: 'SoulMotion', var(--font-serif);
-  font-size: 1.35rem;
-  color: var(--teal);
-  letter-spacing: 0.04em;
-  text-decoration: none;
-  transition: opacity 0.2s;
-}
-.nav-logo:hover { opacity: 0.75; }
-
-.nav-links {
-  display: flex; gap: 2.5rem; list-style: none;
-}
-.nav-links a {
-  font-family: var(--font-sans);
-  font-size: 0.82rem;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-  text-decoration: none;
-  transition: color 0.25s;
-  position: relative;
-}
-.nav-links a::after {
-  content: '';
-  position: absolute;
-  bottom: -3px; left: 0; right: 100%;
-  height: 1px;
-  background: var(--teal);
-  transition: right 0.3s cubic-bezier(.4,0,.2,1);
-}
-.nav-links a:hover, .nav-links a.active {
-  color: var(--teal);
-}
-.nav-links a:hover::after, .nav-links a.active::after {
-  right: 0;
-}
-
-/* ── HAMBURGER (mobile) ── */
-.hamburger {
-  display: none;
-  flex-direction: column; gap: 5px;
-  cursor: pointer; padding: 4px;
-}
-.hamburger span {
-  display: block; width: 24px; height: 2px;
-  background: var(--text-muted);
-  transition: all 0.3s;
-}
-.mobile-menu {
-  display: none;
-  flex-direction: column;
-  position: fixed; top: 64px; left: 0; right: 0;
-  background: rgba(13,31,36,0.97);
-  backdrop-filter: blur(18px);
-  padding: 1.5rem 3rem;
-  gap: 1.2rem;
-  z-index: 99;
-  border-bottom: 1px solid var(--border);
-  transform: translateY(-10px);
-  opacity: 0;
-  transition: opacity 0.3s, transform 0.3s;
-}
-.mobile-menu.open {
-  display: flex; opacity: 1; transform: translateY(0);
-}
-.mobile-menu a {
-  font-size: 0.9rem; font-weight: 500;
-  letter-spacing: 0.1em; text-transform: uppercase;
-  color: var(--text-muted); text-decoration: none;
-  transition: color 0.2s;
-}
-.mobile-menu a:hover { color: var(--teal); }
-
-/* ── FOOTER ── */
-footer {
-  text-align: center;
-  padding: 3rem 2rem;
-  color: var(--text-muted);
-  font-size: 0.8rem;
-  letter-spacing: 0.06em;
-  border-top: 1px solid var(--border);
-  margin-top: 6rem;
-}
-footer a { color: var(--teal); text-decoration: none; }
-
-/* ── SCROLL REVEAL ── */
-.reveal {
-  opacity: 0;
-  transform: translateY(28px);
-  transition: opacity 0.7s cubic-bezier(.4,0,.2,1),
-              transform 0.7s cubic-bezier(.4,0,.2,1);
-}
-.reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* ── SECTION TITLES ── */
-.section-label {
-  font-size: 0.72rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--teal);
-  margin-bottom: 0.6rem;
-}
-.section-title {
-  font-family: var(--font-serif);
-  font-size: clamp(2rem, 5vw, 3.2rem);
-  font-weight: 400;
-  color: var(--text);
-  line-height: 1.2;
-}
-
-/* ── BUTTONS ── */
-.btn {
-  display: inline-block;
-  padding: 0.75rem 2rem;
-  border: 1px solid var(--teal);
-  color: var(--teal);
-  font-family: var(--font-sans);
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  text-decoration: none;
-  border-radius: 2px;
-  transition: background 0.25s, color 0.25s, transform 0.2s;
-  cursor: pointer;
-  background: transparent;
-}
-.btn:hover {
-  background: var(--teal);
-  color: var(--bg);
-  transform: translateY(-2px);
-}
-.btn-solid {
-  background: var(--teal);
-  color: var(--bg);
-}
-.btn-solid:hover {
-  background: var(--teal2);
-  border-color: var(--teal2);
-  color: var(--bg);
-}
-
-/* ── RESPONSIVE ── */
-@media (max-width: 768px) {
-  nav { padding: 1rem 1.5rem; }
-  .nav-links { display: none; }
-  .hamburger { display: flex; }
-}
-</style>
-
-<style>
-.about-hero {
-  padding: 140px 3rem 6rem;
-  max-width: 1100px;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: 340px 1fr;
-  gap: 3.5rem;
-  align-items: start;
-}
-.about-pre  {
-  font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
-  color: var(--teal); margin-bottom: 0.8rem;
-}
-.about-heading {
-  font-family: var(--font-serif);
-  font-size: clamp(2.2rem,5vw,3.5rem);
-  font-weight: 400;
-  line-height: 1.15;
-  margin-bottom: 2rem;
-}
-.about-bio {
-  font-size: 1rem;
-  line-height: 1.85;
-  color: var(--text-muted);
-}
-.about-bio p + p { margin-top: 1.2rem; }
-.about-bio strong { color: var(--text); }
-.about-btns { display: flex; gap: 1rem; margin-top: 2.5rem; flex-wrap: wrap; }
-
-.about-right {
-  position: relative;
-}
-.about-photo-frame {
-  position: relative;
-  border-radius: 4px;
-  overflow: hidden;
-  aspect-ratio: 3/4;
-  background: var(--surface);
-  display: flex; align-items: center; justify-content: center;
-}
-.about-photo-frame::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border: 2px solid var(--border);
-  border-radius: 4px;
-}
-.about-tag {
-  position: absolute;
-  bottom: -1.5rem; left: -1.5rem;
-  background: var(--teal);
-  color: var(--bg);
-  padding: 1rem 1.5rem;
-  font-weight: 700;
-  font-size: 0.8rem;
-  letter-spacing: 0.05em;
-  border-radius: 2px;
-}
-
-.skill-card-links { margin-top: 0.9rem; display: flex; gap: 1.2rem; position: relative; z-index: 1; }
-.skill-card-links a { color: var(--teal); font-size: 0.78rem; letter-spacing: 0.08em; text-decoration: none; }
-.skill-card-links a:hover { text-decoration: underline; }
-
-.scroll-hint {
-  display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
-  color: var(--text-muted); font-size: 0.7rem;
-  letter-spacing: 0.15em; text-transform: uppercase;
-  margin: -1.5rem auto 1rem;
-  animation: bob 2s ease-in-out infinite;
-  transition: opacity 0.4s;
-}
-.scroll-hint.hidden { opacity: 0; }
-.scroll-hint-line { width: 1px; height: 50px; background: linear-gradient(to bottom, var(--teal), transparent); }
-@keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
-
-/* Skills */
-.skills-section {
-  padding: 4rem 3rem 6rem;
-  max-width: 1100px;
-  margin: 0 auto;
-}
-.skills-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 1.5px;
-  margin-top: 3rem;
-}
-.skill-card {
-  display: block;
-  text-decoration: none;
-  color: inherit;
-  cursor: pointer;
-  background: var(--surface);
-  padding: 2.5rem 2rem;
-  border: 1px solid transparent;
-  transition: border-color 0.3s, background 0.3s;
-  position: relative;
-  overflow: hidden;
-}
-.skill-card::before {
-  content: '';
-  position: absolute;
-  top: 0; left: 0;
-  width: 3px; height: 0;
-  background: var(--teal);
-  transition: height 0.4s cubic-bezier(.4,0,.2,1);
-}
-.skill-card:hover { border-color: var(--border); background: var(--bg2); }
-.skill-card:hover::before { height: 100%; }
-.skill-num {
-  font-family: var(--font-serif);
-  font-size: 2.5rem;
-  color: rgba(73,236,210,0.55);
-  margin-bottom: 1rem;
-}
-.skill-title {
-  font-size: 0.85rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--teal);
-  margin-bottom: 0.8rem;
-}
-.skill-desc {
-  font-size: 0.88rem;
-  line-height: 1.7;
-  color: var(--text-muted);
-}
-
-@media (max-width: 900px) {
-  .about-hero { grid-template-columns: 1fr; gap: 3rem; padding: 120px 1.5rem 4rem; }
-  .about-right { max-width: 380px; }
-  .skills-section { padding: 2rem 1.5rem 4rem; }
-  .skills-grid { grid-template-columns: 1fr 1fr; }
-}
-@media (max-width: 500px) {
-  .skills-grid { grid-template-columns: 1fr; }
-}
-</style>
-
+<link rel="preload" href="assets/fonts/cardo-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/hanken-grotesk-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-
-<nav>
-  <a href="index.html" class="nav-logo"><img src="assets/favicon.webp" alt="Samaneh Qadiri" style="height:34px;width:34px;display:block;"></a>
-  <ul class="nav-links"><li><a href="index.html" class="">Portfolio</a></li>
-<li><a href="about.html" class="active">About</a></li>
-<li><a href="contact.html" class="">Contact</a></li></ul>
-  <div class="hamburger" aria-label="Menu">
-    <span></span><span></span><span></span>
-  </div>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Main">
+  <a href="index.html" class="nav-logo"><img src="assets/favicon.webp" alt="" width="34" height="34"><span>Samaneh Qadiri</span></a>
+  <button class="menu-button" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+    <svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="8" x2="21" y2="8"/><line x1="3" y1="16" x2="21" y2="16"/></svg>
+  </button>
+  <ul class="nav-links" id="menu">
+    <li><a href="index.html">Portfolio</a></li>
+    <li><a href="index.html#roles">Roles</a></li>
+    <li><a href="about.html" aria-current="page">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
 </nav>
-<div class="mobile-menu"><a href="index.html">Portfolio</a>
-<a href="about.html">About</a>
-<a href="contact.html">Contact</a></div>
 
 <div class="page-wrapper">
-
-<div class="about-hero">
-  <div class="about-right reveal">
-    <div class="about-photo-frame">
-      <img src="assets/about-photo.webp" alt="Samaneh Qadiri" style="width:100%;height:100%;object-fit:cover;display:block;">
-    </div>
-    <div class="about-tag">Iranian · Based in Yerevan, Armenia</div>
-  </div>
-  <div class="about-left reveal">
-    <p class="about-pre">A little about me</p>
-    <h1 class="about-heading">Designer,<br>systems thinker,<br>AI explorer.</h1>
+<main id="main">
+<section class="section about-hero">
+  <figure class="about-photo">
+    <img src="assets/about-photo.webp" alt="Portrait of Samaneh Qadiri" width="1920" height="835">
+    <figcaption>Iranian, based in Yerevan, Armenia</figcaption>
+  </figure>
+  <div>
+    <h1>Designer, systems thinker, AI explorer.</h1>
     <div class="about-bio">
-      <p>I'm a designer with a background in <strong>urban planning</strong>, focused on creating clear, structured, and user-centered work. I specialize in visual storytelling through design — infographics, social media content, branding, and print materials — while also exploring UI/UX, user flows, and interactive experiences.</p>
-      <p>My work spans <strong>logo design</strong>, <strong>gaming visuals</strong>, and icon/vector systems, combining creativity with research and a systems-thinking approach. I also work with Python, machine learning, AI agents, and prompt engineering — integrating AI directly into my design process.</p>
-      <p>I continuously adapt to new tools and ways of working, always curious, always building.</p>
+      <p>I'm a designer with a background in <strong>urban planning</strong>, focused on creating clear, structured, and user-centered work. I specialize in visual storytelling through design: infographics, social media content, branding, and print materials. I also explore UI/UX, user flows, and interactive experiences.</p>
+      <p>My work spans <strong>logo design</strong>, <strong>gaming visuals</strong>, and icon and vector systems, combining creativity with research and a systems-thinking approach. I also work with Python, machine learning, AI agents, and prompt engineering, and bring AI directly into my design process.</p>
+      <p>I'm also a <strong>QA tester</strong>, <strong>app product owner</strong>, <strong>AI video creator</strong> and <strong>data quality engineer</strong>. <a class="text-link" href="index.html#roles">See what each role covers</a></p>
     </div>
-    <div class="about-btns">
-      <a href="contact.html" class="btn">Get In Touch</a>
-      <a href="assets/cv-samaneh-qadiri.pdf" class="btn btn-solid" download data-no-transition>Download CV</a>
+    <div class="btn-row">
+      <a href="assets/cv-samaneh-qadiri.pdf" class="btn btn-solid" download>Download CV</a>
+      <a href="contact.html" class="btn">Get in touch</a>
     </div>
-  </div>
-</div>
-
-<div class="scroll-hint">
-  <div class="scroll-hint-line"></div>
-  <span>Scroll</span>
-</div>
-
-<section class="skills-section">
-  <div class="reveal">
-    <p class="section-label">Capabilities</p>
-    <h2 class="section-title">What I do</h2>
-  </div>
-  <div class="skills-grid">
-    
-<a class="skill-card reveal" href="boomineh.html" target="_blank" rel="noopener" data-no-transition>
-  <div class="skill-num">01</div>
-  <div class="skill-title">Social Media Design</div>
-  <p class="skill-desc">Brand Identity, Templates & Visual Assets, Trend-Based Content Strategy</p>
-</a>
-<a class="skill-card reveal" href="prints.html" target="_blank" rel="noopener" data-no-transition>
-  <div class="skill-num">02</div>
-  <div class="skill-title">Print & Production</div>
-  <p class="skill-desc">Marketing Materials, Corporate Stationery, Packaging & Retail, Publishing & Signage</p>
-</a>
-<a class="skill-card reveal" href="ui-and-ux.html" target="_blank" rel="noopener" data-no-transition>
-  <div class="skill-num">03</div>
-  <div class="skill-title">UI & UX Design</div>
-  <p class="skill-desc">User Stories, Wireframing, Interface Design, User Flow Mapping</p>
-</a>
-<a class="skill-card reveal" href="rassa-perfume.html" target="_blank" rel="noopener" data-no-transition>
-  <div class="skill-num">04</div>
-  <div class="skill-title">AI-Driven Design</div>
-  <p class="skill-desc">AI Visual Systems, Prompt Engineering for Image, Video & Motion</p>
-</a>
-<a class="skill-card reveal" href="logo.html" target="_blank" rel="noopener" data-no-transition>
-  <div class="skill-num">05</div>
-  <div class="skill-title">Concept Direction</div>
-  <p class="skill-desc">Turning Ideas into Clear, Scalable, and Communicative Visual Systems</p>
-</a>
-<div class="skill-card reveal" id="skill-tech" style="cursor:pointer">
-  <div class="skill-num">06</div>
-  <div class="skill-title">AI &amp; Code</div>
-  <p class="skill-desc">Python, Machine Learning, AI Agents — integrating intelligence into design workflows</p>
-  <p class="skill-card-links">
-    <a href="https://github.com/Andromeda256" target="_blank" rel="noopener" data-no-transition>GitHub ↗</a>
-    <a href="https://www.linkedin.com/in/samanehqadiri" target="_blank" rel="noopener" data-no-transition>LinkedIn ↗</a>
-  </p>
-</div>
   </div>
 </section>
 
+<section class="section skills" aria-labelledby="skills-title">
+  <h2 id="skills-title">What I do</h2>
+  <div class="skills-grid">
+    <a class="skill" href="boomineh.html">
+      <h3>Social media design</h3>
+      <p>Brand identity, templates and visual assets, trend-based content strategy</p>
+    </a>
+    <a class="skill" href="prints.html">
+      <h3>Print and production</h3>
+      <p>Marketing materials, corporate stationery, packaging and retail, publishing and signage</p>
+    </a>
+    <a class="skill" href="ui-and-ux.html">
+      <h3>UI and UX design</h3>
+      <p>User stories, wireframing, interface design, user flow mapping</p>
+    </a>
+    <a class="skill" href="rassa-perfume.html">
+      <h3>AI-driven design</h3>
+      <p>AI visual systems, prompt engineering for image, video and motion</p>
+    </a>
+    <a class="skill" href="logo.html">
+      <h3>Concept direction</h3>
+      <p>Turning ideas into clear, scalable and communicative visual systems</p>
+    </a>
+    <div class="skill">
+      <h3>AI and code</h3>
+      <p>Python, machine learning and AI agents, used inside design workflows</p>
+      <p><a href="https://github.com/Andromeda256" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/samanehqadiri" target="_blank" rel="noopener">LinkedIn</a></p>
+    </div>
+    <a class="skill" href="index.html#roles">
+      <h3>QA testing</h3>
+      <p>Test plans, exploratory testing, end-to-end tests and bug reports</p>
+    </a>
+    <a class="skill" href="index.html#roles">
+      <h3>App product ownership</h3>
+      <p>Deciding what an app does, how it feels and what comes next</p>
+    </a>
+    <a class="skill" href="index.html#roles">
+      <h3>Data quality</h3>
+      <p>Finding missing data, mismatched totals and names that need cleaning</p>
+    </a>
+  </div>
+</section>
 
-<!-- dotted name art: fixed in the side gutters, page scrolls independently -->
-<style>
-.name-art-side { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
-.name-art-side canvas { position: absolute; inset: 0; }
-.page-wrapper { position: relative; z-index: 1; }
-@media (max-width: 1280px) { .name-art-side { display: none; } }
-</style>
-<div class="name-art-side"><canvas id="name-art-canvas"></canvas></div>
-<script src="assets/name-art.js"></script>
-<script>initNameArt(document.getElementById('name-art-canvas'), {vertical: true, contentWidth: 1240, persist: true});</script>
-<footer>
-  <p>© 2026 Samaneh Qadiri — All rights reserved.</p>
+<section class="section courses" aria-labelledby="courses-title">
+  <h2 id="courses-title">Courses and education</h2>
+  <dl class="course-list">
+    <div><dt>CS50x: Introduction to Computer Science</dt><dd class="year">2026</dd><dd class="school">Harvard University</dd></div>
+    <div><dt>Function-Calling and Data Extraction with LLMs</dt><dd class="year">2025</dd><dd class="school">Nexusflow, DeepLearning.AI</dd></div>
+    <div><dt>LangChain for LLM Application Development</dt><dd class="year">2024</dd><dd class="school">LangChain, DeepLearning.AI</dd></div>
+    <div><dt>LangChain: Chat with Your Data</dt><dd class="year">2024</dd><dd class="school">LangChain, DeepLearning.AI</dd></div>
+    <div><dt>ChatGPT Prompt Engineering for Developers</dt><dd class="year">2024</dd><dd class="school">OpenAI, DeepLearning.AI</dd></div>
+    <div><dt>Deep Learning Specialization</dt><dd class="year">2024</dd><dd class="school">DeepLearning.AI</dd></div>
+    <div><dt>Machine Learning Specialization</dt><dd class="year">2024</dd><dd class="school">Stanford, DeepLearning.AI</dd></div>
+    <div><dt>Python for Everybody</dt><dd class="year">2023</dd><dd class="school">University of Michigan</dd></div>
+    <div><dt>SheCodes Basics: HTML, CSS, JS</dt><dd class="year">2022</dd><dd class="school">SheCodes</dd></div>
+    <div><dt>M.A., Urban Planning</dt><dd class="year">2016–2018</dd><dd class="school">Allameh Tabataba’i University</dd></div>
+    <div><dt>B.A., Urban Planning</dt><dd class="year">2012–2016</dd><dd class="school">Payame Noor University, Tehran</dd></div>
+  </dl>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div>
+    <p>© 2026 Samaneh Qadiri</p>
+    <ul>
+      <li><a href="mailto:samaneh.qadiri@gmail.com">Email</a></li>
+      <li><a href="https://www.linkedin.com/in/samanehqadiri" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href="https://github.com/Andromeda256" target="_blank" rel="noopener">GitHub</a></li>
+      <li><a href="https://t.me/sqadiri" target="_blank" rel="noopener">Telegram</a></li>
+      <li><a href="https://www.instagram.com/samanehqadiri" target="_blank" rel="noopener">Instagram</a></li>
+    </ul>
+  </div>
 </footer>
 </div>
-<script>
-// ── Page transitions
-document.addEventListener('DOMContentLoaded', () => {
-  const wrapper = document.querySelector('.page-wrapper');
-  if (wrapper) {
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => wrapper.classList.add('visible'));
-    });
-  }
 
-  // Intercept nav clicks for smooth transitions
-  document.querySelectorAll('a[href]').forEach(link => {
-    const href = link.getAttribute('href');
-    if (!href || href.startsWith('#') || href.startsWith('mailto') ||
-        href.startsWith('tel') || href.startsWith('http') ||
-        link.hasAttribute('data-no-transition')) return;
-    link.addEventListener('click', e => {
-      e.preventDefault();
-      if (wrapper) wrapper.classList.add('page-exit');
-      setTimeout(() => { window.location.href = href; }, 310);
-    });
-  });
-
-  // Scroll reveal
-  const revealEls = document.querySelectorAll('.reveal');
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.12 });
-  revealEls.forEach(el => observer.observe(el));
-
-  // Mobile nav toggle
-  const hamburger = document.querySelector('.hamburger');
-  const mobileMenu = document.querySelector('.mobile-menu');
-  if (hamburger && mobileMenu) {
-    hamburger.addEventListener('click', () => {
-      mobileMenu.classList.toggle('open');
-    });
-  }
-});
-</script>
-
-<script>
-document.getElementById('skill-tech').addEventListener('click', function (e) {
-  if (e.target.closest('a')) return; // direct links still work on their own
-  window.open('https://github.com/Andromeda256', '_blank', 'noopener');
-  window.open('https://www.linkedin.com/in/samanehqadiri', '_blank', 'noopener');
-});
-</script>
-<script>
-(function () {
-  var hint = document.querySelector('.scroll-hint');
-  if (!hint) return;
-  window.addEventListener('scroll', function () {
-    hint.classList.toggle('hidden', window.scrollY > 60);
-  }, { passive: true });
-})();
-</script>
+<!-- Dotted name in the side gutters of wide screens -->
+<div class="name-art-side" aria-hidden="true"><canvas id="name-art-canvas"></canvas></div>
+<script src="assets/name-art.js"></script>
+<script>initNameArt(document.getElementById('name-art-canvas'), { vertical: true, contentWidth: 1240, persist: true });</script>
+<script src="assets/site.js"></script>
 </body>
 </html>

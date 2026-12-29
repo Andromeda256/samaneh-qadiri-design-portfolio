@@ -4,520 +4,93 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Rassa Perfume | Samaneh Qadiri</title>
-<meta name="description" content="Creative Designer — branding, AI-powered design, visual storytelling.">
+<meta name="description" content="Luxury perfume brand visual identity — encompassing logo design, packaging, brand language, and campaign direction for an evocative sensory experience.">
+<meta name="theme-color" content="#0a161a">
+<link rel="canonical" href="https://andromeda256.github.io/samaneh-qadiri-design-portfolio/rassa-perfume.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rassa Perfume | Samaneh Qadiri">
+<meta property="og:description" content="Luxury perfume brand visual identity — encompassing logo design, packaging, brand language, and campaign direction for an evocative sensory experience.">
+<meta property="og:url" content="https://andromeda256.github.io/samaneh-qadiri-design-portfolio/rassa-perfume.html">
+<meta property="og:image" content="https://andromeda256.github.io/samaneh-qadiri-design-portfolio/assets/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/webp" href="assets/favicon.webp">
-<style>
-@font-face {
-  font-family: 'SoulMotion';
-  src: url('./assets/SoulMotion.otf') format('opentype');
-  font-weight: normal;
-  font-style: normal;
-}
-
-@import url('https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400&family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap');
-
-:root {
-  --bg:        #0a161a;
-  --bg2:       #0d2026;
-  --surface:   #142e35;
-  --teal:      #49ecd2;
-  --teal2:     #33cab3;
-  --text:      #e9f1f2;
-  --text-muted:#a8c4c9;
-  --border:    rgba(73,236,210,0.15);
-  --font-sans: 'Hanken Grotesk', 'Helvetica Neue', sans-serif;
-  --font-serif:'Cardo', Georgia, serif;
-}
-
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-html { scroll-behavior: smooth; }
-
-body {
-  font-family: var(--font-sans);
-  background: var(--bg);
-  color: var(--text);
-  min-height: 100vh;
-  overflow-x: hidden;
-}
-
-/* ── PAGE TRANSITION ── */
-.page-wrapper {
-  opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 0.55s cubic-bezier(.4,0,.2,1),
-              transform 0.55s cubic-bezier(.4,0,.2,1);
-}
-.page-wrapper.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-.page-exit {
-  opacity: 0 !important;
-  transform: translateY(-14px) !important;
-  transition: opacity 0.3s ease, transform 0.3s ease !important;
-}
-
-/* ── NAV ── */
-nav {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 1.2rem 3rem;
-  background: rgba(10,22,26,0.55);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border-bottom: 1px solid var(--border);
-  transition: background 0.3s;
-}
-.nav-logo {
-  font-family: 'SoulMotion', var(--font-serif);
-  font-size: 1.35rem;
-  color: var(--teal);
-  letter-spacing: 0.04em;
-  text-decoration: none;
-  transition: opacity 0.2s;
-}
-.nav-logo:hover { opacity: 0.75; }
-
-.nav-links {
-  display: flex; gap: 2.5rem; list-style: none;
-}
-.nav-links a {
-  font-family: var(--font-sans);
-  font-size: 0.82rem;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-  text-decoration: none;
-  transition: color 0.25s;
-  position: relative;
-}
-.nav-links a::after {
-  content: '';
-  position: absolute;
-  bottom: -3px; left: 0; right: 100%;
-  height: 1px;
-  background: var(--teal);
-  transition: right 0.3s cubic-bezier(.4,0,.2,1);
-}
-.nav-links a:hover, .nav-links a.active {
-  color: var(--teal);
-}
-.nav-links a:hover::after, .nav-links a.active::after {
-  right: 0;
-}
-
-/* ── HAMBURGER (mobile) ── */
-.hamburger {
-  display: none;
-  flex-direction: column; gap: 5px;
-  cursor: pointer; padding: 4px;
-}
-.hamburger span {
-  display: block; width: 24px; height: 2px;
-  background: var(--text-muted);
-  transition: all 0.3s;
-}
-.mobile-menu {
-  display: none;
-  flex-direction: column;
-  position: fixed; top: 64px; left: 0; right: 0;
-  background: rgba(13,31,36,0.97);
-  backdrop-filter: blur(18px);
-  padding: 1.5rem 3rem;
-  gap: 1.2rem;
-  z-index: 99;
-  border-bottom: 1px solid var(--border);
-  transform: translateY(-10px);
-  opacity: 0;
-  transition: opacity 0.3s, transform 0.3s;
-}
-.mobile-menu.open {
-  display: flex; opacity: 1; transform: translateY(0);
-}
-.mobile-menu a {
-  font-size: 0.9rem; font-weight: 500;
-  letter-spacing: 0.1em; text-transform: uppercase;
-  color: var(--text-muted); text-decoration: none;
-  transition: color 0.2s;
-}
-.mobile-menu a:hover { color: var(--teal); }
-
-/* ── FOOTER ── */
-footer {
-  text-align: center;
-  padding: 3rem 2rem;
-  color: var(--text-muted);
-  font-size: 0.8rem;
-  letter-spacing: 0.06em;
-  border-top: 1px solid var(--border);
-  margin-top: 6rem;
-}
-footer a { color: var(--teal); text-decoration: none; }
-
-/* ── SCROLL REVEAL ── */
-.reveal {
-  opacity: 0;
-  transform: translateY(28px);
-  transition: opacity 0.7s cubic-bezier(.4,0,.2,1),
-              transform 0.7s cubic-bezier(.4,0,.2,1);
-}
-.reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* ── SECTION TITLES ── */
-.section-label {
-  font-size: 0.72rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--teal);
-  margin-bottom: 0.6rem;
-}
-.section-title {
-  font-family: var(--font-serif);
-  font-size: clamp(2rem, 5vw, 3.2rem);
-  font-weight: 400;
-  color: var(--text);
-  line-height: 1.2;
-}
-
-/* ── BUTTONS ── */
-.btn {
-  display: inline-block;
-  padding: 0.75rem 2rem;
-  border: 1px solid var(--teal);
-  color: var(--teal);
-  font-family: var(--font-sans);
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  text-decoration: none;
-  border-radius: 2px;
-  transition: background 0.25s, color 0.25s, transform 0.2s;
-  cursor: pointer;
-  background: transparent;
-}
-.btn:hover {
-  background: var(--teal);
-  color: var(--bg);
-  transform: translateY(-2px);
-}
-.btn-solid {
-  background: var(--teal);
-  color: var(--bg);
-}
-.btn-solid:hover {
-  background: var(--teal2);
-  border-color: var(--teal2);
-  color: var(--bg);
-}
-
-/* ── RESPONSIVE ── */
-@media (max-width: 768px) {
-  nav { padding: 1rem 1.5rem; }
-  .nav-links { display: none; }
-  .hamburger { display: flex; }
-}
-
-
-</style>
-<style>
-.project-hero {
-  padding: 140px 3rem 5rem;
-  max-width: 900px;
-  margin: 0 auto;
-  text-align: center;
-}
-.project-pre { font-size:0.72rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--teal); margin-bottom:0.8rem; }
-.project-hero h1 {
-  font-family: var(--font-serif);
-  font-size: clamp(2.8rem,7vw,5rem);
-  font-weight: 400;
-  line-height: 1.08;
-  margin-bottom: 1.5rem;
-}
-.project-hero .desc {
-  font-size: 1.05rem;
-  line-height: 1.8;
-  color: var(--text-muted);
-  max-width: 620px;
-  margin: 0 auto 2.5rem;
-}
-.project-meta {
-  display: flex;
-  gap: 3rem;
-  justify-content: center;
-  flex-wrap: wrap;
-  padding: 2rem 0;
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-  margin-bottom: 4rem;
-}
-.meta-item small {
-  display: block;
-  font-size: 0.65rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--teal);
-  margin-bottom: 0.3rem;
-}
-.meta-item span { font-size: 0.9rem; color: var(--text); }
-
-.project-gallery {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 2rem 6rem;
-}
-
-
-.project-nav {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 2rem 6rem;
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-}
-.project-nav-link {
-  text-decoration: none;
-  border: 1px solid var(--border);
-  padding: 1.2rem 2rem;
-  transition: border-color 0.3s, background 0.3s;
-  flex: 1; max-width: 300px;
-}
-.project-nav-link:hover { border-color: var(--teal); background: rgba(73,236,210,0.04); }
-.project-nav-link small {
-  display: block;
-  font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase;
-  color: var(--text-muted); margin-bottom: 0.4rem;
-}
-.project-nav-link span { font-size: 0.95rem; color: var(--text); }
-.project-nav-link.next { text-align: right; }
-
-@media (max-width: 768px) {
-  .project-hero { padding: 120px 1.5rem 3rem; }
-  .project-gallery { padding: 0 1.5rem 4rem; }
-}
-</style>
-
-<style>
-/* == Reference-format masonry gallery == */
-.portfolio-grid {
-  display: grid;
-  gap: 1rem;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  grid-auto-rows: auto;
-}
-.portfolio-img {
-  width: 100%;
-  height: auto;
-  display: block;
-  border-radius: 2px;
-  transition: opacity 0.2s, transform 0.25s;
-  cursor: zoom-in;
-}
-.portfolio-img:hover { opacity: 0.85; transform: scale(1.005); }
-.portfolio-img.wide { grid-column: 1 / -1; }
-.project-notes {
-  max-width: 1200px;
-  margin: -2rem auto 2.5rem;
-  padding: 0 2rem;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  justify-content: center;
-}
-.note-tag {
-  font-size: 0.68rem;
-  color: var(--teal);
-  border: 1px solid rgba(73,236,210,0.4);
-  padding: 0.25rem 0.7rem;
-  border-radius: 2px;
-  letter-spacing: 0.05em;
-}
-/* Lightbox */
-.lightbox {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background: rgba(9,22,26,0.96);
-  z-index: 1000;
-  justify-content: center;
-  align-items: center;
-  cursor: zoom-out;
-}
-.lightbox.open { display: flex; }
-.lightbox img {
-  max-width: 92vw;
-  max-height: 92vh;
-  border-radius: 2px;
-  box-shadow: 0 20px 80px rgba(0,0,0,0.7);
-  pointer-events: none;
-}
-.lightbox-close {
-  position: fixed;
-  top: 1.2rem; right: 1.5rem;
-  color: var(--text);
-  font-size: 1.4rem;
-  cursor: pointer;
-  opacity: 0.55;
-  transition: opacity 0.2s;
-  background: none;
-  border: none;
-  z-index: 1001;
-}
-.lightbox-close:hover { opacity: 1; }
-@media (max-width: 768px) {
-  .portfolio-grid { grid-template-columns: repeat(2, 1fr); }
-  .project-notes { padding: 0 1rem; }
-}
-@media (max-width: 480px) {
-  .portfolio-grid { grid-template-columns: 1fr; }
-}
-</style>
-<style>
-.project-hero { padding-bottom: 1rem; }
-.project-meta { margin-bottom: 0; }
-.project-notes { margin: 1.6rem auto 2rem; }
-</style>
+<link rel="preload" href="assets/fonts/cardo-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/hanken-grotesk-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-<nav>
-  <a href="index.html" class="nav-logo"><img src="assets/favicon.webp" alt="Samaneh Qadiri" style="height:34px;width:34px;display:block;"></a>
-  <ul class="nav-links"><li><a href="index.html" class="active">Portfolio</a></li>
-<li><a href="about.html" class="">About</a></li>
-<li><a href="contact.html" class="">Contact</a></li></ul>
-  <div class="hamburger"><span></span><span></span><span></span></div>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Main">
+  <a href="index.html" class="nav-logo"><img src="assets/favicon.webp" alt="" width="34" height="34"><span>Samaneh Qadiri</span></a>
+  <button class="menu-button" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+    <svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="8" x2="21" y2="8"/><line x1="3" y1="16" x2="21" y2="16"/></svg>
+  </button>
+  <ul class="nav-links" id="menu">
+    <li><a href="index.html">Portfolio</a></li>
+    <li><a href="index.html#roles">Roles</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
 </nav>
-<div class="mobile-menu"><a href="index.html">Portfolio</a>
-<a href="about.html">About</a>
-<a href="contact.html">Contact</a></div>
-<div class="page-wrapper">
 
-<div class="project-hero reveal">
-  <p class="project-pre">Social Media</p>
+<div class="page-wrapper">
+<main id="main">
+<header class="section project-hero">
   <h1>Rassa Perfume</h1>
   <p class="desc">Luxury perfume brand visual identity — encompassing logo design, packaging, brand language, and campaign direction for an evocative sensory experience.</p>
-  <div class="project-meta">
-<div class="meta-item"><small>Category</small><span>Social Media</span></div>
-<div class="meta-item"><small>Year</small><span>2024</span></div>
-<div class="meta-item"><small>Scope</small><span>Branding, Packaging</span></div>
-</div>
-</div>
-<div class="project-notes"><span class="note-tag">Color Palette Pick for Each Perfume</span><span class="note-tag">AI Generating Each Element</span><span class="note-tag">Highly Layered</span><span class="note-tag">Detailed and Considering Every Aspect</span></div>
-<div class="project-gallery">
-  <div class="portfolio-grid">
-    <img src="assets/rassa-perfume-1.webp" loading="lazy" class="portfolio-img wide" alt="Rassa Perfume — Social Media" title="Rassa Perfume — Social Media">
-    <img src="assets/rassa-perfume-2.webp" loading="lazy" class="portfolio-img wide" alt="Rassa Perfume — Social Media" title="Rassa Perfume — Social Media">
-    <img src="assets/rassa-perfume-3.webp" loading="lazy" class="portfolio-img wide" alt="Rassa Perfume — Social Media" title="Rassa Perfume — Social Media">
-    <img src="assets/rassa-perfume-4.webp" loading="lazy" class="portfolio-img wide" alt="Rassa Perfume — Social Media" title="Rassa Perfume — Social Media">
-    <img src="assets/rassa-perfume-5.webp" loading="lazy" class="portfolio-img wide" alt="Rassa Perfume — Social Media" title="Rassa Perfume — Social Media">
-    <img src="assets/rassa-perfume-6.webp" loading="lazy" class="portfolio-img wide" alt="Rassa Perfume — Social Media" title="Rassa Perfume — Social Media">
-    <img src="assets/rassa-perfume-7.webp" loading="lazy" class="portfolio-img wide" alt="Rassa Perfume — Social Media" title="Rassa Perfume — Social Media">
-    <img src="assets/rassa-perfume-8.webp" loading="lazy" class="portfolio-img wide" alt="Rassa Perfume — Social Media" title="Rassa Perfume — Social Media">
-    <img src="assets/rassa-perfume-9.webp" loading="lazy" class="portfolio-img" alt="Rassa Perfume — Social Media" title="Rassa Perfume — Social Media">
-    <img src="assets/rassa-perfume-10.webp" loading="lazy" class="portfolio-img" alt="Rassa Perfume — Social Media" title="Rassa Perfume — Social Media">
+  <dl class="project-meta">
+    <div><dt>Category</dt><dd>Social Media</dd></div>
+    <div><dt>Year</dt><dd>2024</dd></div>
+    <div><dt>Scope</dt><dd>Branding, Packaging</dd></div>
+  </dl>
+  <ul class="project-notes">
+    <li>Color Palette Pick for Each Perfume</li>
+    <li>AI Generating Each Element</li>
+    <li>Highly Layered</li>
+    <li>Detailed and Considering Every Aspect</li>
+  </ul>
+</header>
+
+<div class="section">
+  <div class="gallery">
+    <img src="assets/rassa-perfume-1.webp" alt="Rassa Perfume — Social Media, image 1" width="1920" height="480" class="wide">
+    <img src="assets/rassa-perfume-2.webp" alt="Rassa Perfume — Social Media, image 2" width="1920" height="480" class="wide">
+    <img src="assets/rassa-perfume-3.webp" alt="Rassa Perfume — Social Media, image 3" width="1920" height="480" class="wide">
+    <img src="assets/rassa-perfume-4.webp" alt="Rassa Perfume — Social Media, image 4" width="1920" height="480" class="wide" loading="lazy">
+    <img src="assets/rassa-perfume-5.webp" alt="Rassa Perfume — Social Media, image 5" width="1920" height="480" class="wide" loading="lazy">
+    <img src="assets/rassa-perfume-6.webp" alt="Rassa Perfume — Social Media, image 6" width="1920" height="480" class="wide" loading="lazy">
+    <img src="assets/rassa-perfume-7.webp" alt="Rassa Perfume — Social Media, image 7" width="1920" height="480" class="wide" loading="lazy">
+    <img src="assets/rassa-perfume-8.webp" alt="Rassa Perfume — Social Media, image 8" width="1920" height="480" class="wide" loading="lazy">
+    <img src="assets/rassa-perfume-9.webp" alt="Rassa Perfume — Social Media, image 9" width="1200" height="1200" loading="lazy">
+    <img src="assets/rassa-perfume-10.webp" alt="Rassa Perfume — Social Media, image 10" width="1200" height="1200" loading="lazy">
   </div>
+
+  <nav class="project-nav" aria-label="More projects">
+    <a href="boomineh.html"><small>Previous project</small>Boomineh</a>
+    <a href="logo.html" class="next"><small>Next project</small>Logo Design</a>
+  </nav>
 </div>
-<div class="project-nav">
-  <a href="boomineh.html" class="project-nav-link prev reveal">
-    <small>← Previous</small>
-    <span>Boomineh</span>
-  </a>
-  <a href="logo.html" class="project-nav-link next reveal">
-    <small>Next →</small>
-    <span>Logo Design</span>
-  </a>
+</main>
+
+<footer class="site-footer">
+  <div>
+    <p>© 2026 Samaneh Qadiri</p>
+    <ul>
+      <li><a href="mailto:samaneh.qadiri@gmail.com">Email</a></li>
+      <li><a href="https://www.linkedin.com/in/samanehqadiri" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href="https://github.com/Andromeda256" target="_blank" rel="noopener">GitHub</a></li>
+      <li><a href="https://t.me/sqadiri" target="_blank" rel="noopener">Telegram</a></li>
+      <li><a href="https://www.instagram.com/samanehqadiri" target="_blank" rel="noopener">Instagram</a></li>
+    </ul>
+  </div>
+</footer>
 </div>
 
-
-<!-- dotted name art: fixed in the side gutters, page scrolls independently -->
-<style>
-.name-art-side { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
-.name-art-side canvas { position: absolute; inset: 0; }
-.page-wrapper { position: relative; z-index: 1; }
-@media (max-width: 1280px) { .name-art-side { display: none; } }
-</style>
-<div class="name-art-side"><canvas id="name-art-canvas"></canvas></div>
+<!-- Dotted name in the side gutters of wide screens -->
+<div class="name-art-side" aria-hidden="true"><canvas id="name-art-canvas"></canvas></div>
 <script src="assets/name-art.js"></script>
-<script>initNameArt(document.getElementById('name-art-canvas'), {vertical: true, contentWidth: 1240, persist: true});</script>
-<footer><p>© 2026 Samaneh Qadiri — All rights reserved.</p></footer>
-</div>
-<script>
-// ── Page transitions
-document.addEventListener('DOMContentLoaded', () => {
-  const wrapper = document.querySelector('.page-wrapper');
-  if (wrapper) {
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => wrapper.classList.add('visible'));
-    });
-  }
-
-  // Intercept nav clicks for smooth transitions
-  document.querySelectorAll('a[href]').forEach(link => {
-    const href = link.getAttribute('href');
-    if (!href || href.startsWith('#') || href.startsWith('mailto') ||
-        href.startsWith('tel') || href.startsWith('http') ||
-        link.hasAttribute('data-no-transition')) return;
-    link.addEventListener('click', e => {
-      e.preventDefault();
-      if (wrapper) wrapper.classList.add('page-exit');
-      setTimeout(() => { window.location.href = href; }, 310);
-    });
-  });
-
-  // Scroll reveal
-  const revealEls = document.querySelectorAll('.reveal');
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.12 });
-  revealEls.forEach(el => observer.observe(el));
-
-  // Mobile nav toggle
-  const hamburger = document.querySelector('.hamburger');
-  const mobileMenu = document.querySelector('.mobile-menu');
-  if (hamburger && mobileMenu) {
-    hamburger.addEventListener('click', () => {
-      mobileMenu.classList.toggle('open');
-    });
-  }
-});
-</script>
-
-
-<div class="lightbox" id="lightbox">
-  <button class="lightbox-close" id="lightbox-close" aria-label="Close">✕</button>
-  <img id="lightbox-img" src="" alt="">
-</div>
-<script>
-(function() {
-  var lightbox = document.getElementById('lightbox');
-  var lbImg = document.getElementById('lightbox-img');
-  document.addEventListener('click', function(e) {
-    if (e.target.classList && e.target.classList.contains('portfolio-img')) {
-      lbImg.src = e.target.src;
-      lightbox.classList.add('open');
-    }
-  });
-  lightbox.addEventListener('click', function(e) {
-    if (e.target === lightbox) lightbox.classList.remove('open');
-  });
-  document.getElementById('lightbox-close').addEventListener('click', function() {
-    lightbox.classList.remove('open');
-  });
-  document.addEventListener('keydown', function(e) {
-    if (e.key === 'Escape') lightbox.classList.remove('open');
-  });
-})();
-</script>
+<script>initNameArt(document.getElementById('name-art-canvas'), { vertical: true, contentWidth: 1240, persist: true });</script>
+<script src="assets/site.js"></script>
 </body>
 </html>
